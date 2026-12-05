@@ -3,6 +3,9 @@ import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   images: {
+    // Serve files as-is: Vercel image optimization quota returned 402 and broke new images.
+    // Compress images before adding them to public/.
+    unoptimized: true,
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
   },
   // Allow .mdx files to be imported/compiled — powers the file-based blog in src/content/blog/.
